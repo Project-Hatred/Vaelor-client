@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bfw3itu65dqls" path="res://crate.tscn" id="1_h2yge"]
 [ext_resource type="Script" uid="uid://dwyr2ip7q4jqb" path="res://player.gd" id="1_player"]
 [ext_resource type="Script" uid="uid://dnuqwj5iqjyfe" path="res://camera_rig.gd" id="2_camera"]
+[ext_resource type="PackedScene" uid="uid://ryxy41vyx2e0" path="res://hud.tscn" id="4_1bvp3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.219608, 0.388235, 0.690196, 1)
@@ -42,6 +43,8 @@ albedo_color = Color(0.360784, 0.501961, 0.94902, 1)
 roughness = 0.4
 
 [node name="Main" type="Node3D" unique_id=1568769050]
+
+[node name="CanvasLayer" parent="." unique_id=1455837492 instance=ExtResource("4_1bvp3")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1331400986]
 environment = SubResource("Environment_main")

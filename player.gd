@@ -13,13 +13,17 @@ extends CharacterBody3D
 var websocket: WebSocketPeer
 var connected = false
 var my_player_id: String = ""
+const HudScene = preload("res://hud.tscn")
+var hud: CanvasLayer 
 var remote_players = {}
 
 func _ready():
 	websocket = WebSocketPeer.new()
 	websocket.connect_to_url("ws://localhost:8080/ws")
-	my_player_id = "local_" + str(randi())
-
+	
+	hud = HudScene.instantiate()
+	add_child(hud)
+	
 func _process(delta):
 	websocket.poll()
 	
@@ -35,7 +39,7 @@ func _process(delta):
 			
 			if data.get("type") == "assign_id":
 				my_player_id = data.player_id
-				print("Сервер назначил мне ID: ", my_player_id)
+				hud.show_text("Player: " + str(data.player_id))
 				continue
 			
 			if data.get("player_id") != my_player_id:
