@@ -7,69 +7,11 @@ extends CharacterBody3D
 @export var air_acceleration: float = 3.0
 @export var turn_speed: float = 12.0
 
-signal is_assigned(id: String)
-
 @onready var _pivot: Node3D = $CameraPivot
 @onready var _mesh: MeshInstance3D = $MeshInstance3D
 
-var websocket: WebSocketPeer
-var connected = false
-var my_player_id: String = ""
-var remote_players = {}
-
 func _ready():
-	websocket = WebSocketPeer.new()
-	websocket.connect_to_url("ws://localhost:8080/ws")
-	
-func _process(_delta):
-	websocket.poll()
-	
-	var state = websocket.get_ready_state()
-	if state == WebSocketPeer.STATE_OPEN:
-		if not connected:
-			connected = true
-			print("Подключено к серверу")
-		
-		while websocket.get_available_packet_count() > 0:
-			var packet = websocket.get_packet()
-			var data = JSON.parse_string(packet.get_string_from_utf8())
-			
-			if data.get("type") == "assign_id":
-				my_player_id = data.player_id
-				is_assigned.emit("Player: " + str(data.player_id))
-				continue
-			
-			if data.get("player_id") != my_player_id:
-				_handle_remote_player(data)
-	
-	elif state == WebSocketPeer.STATE_CLOSED:
-		if connected:
-			print("Соединение закрыто")
-			connected = false
-
-func _handle_remote_player(data: Dictionary):
-	var pid = data.player_id
-	var msg_type = data.get("type")
-	
-	if msg_type == "player_left":
-		if remote_players.has(pid):
-			remote_players[pid].queue_free()
-			remote_players.erase(pid)
-		return
-	
-	if msg_type == "position_update":
-		if not remote_players.has(pid):
-			# Спавним нового игрока, если его еще нет
-			var remote_scene = preload("res://remote_player.tscn")
-			var remote_instance = remote_scene.instantiate()
-			remote_instance.name = pid
-			add_child(remote_instance)
-			remote_players[pid] = remote_instance
-		
-		# Обновляем позицию
-		var target_pos = Vector3(data.x, data.y, data.z)
-		remote_players[pid].global_position = target_pos
-
+	pass
 
 func _physics_process(delta: float) -> void:
 	# Гравитация — только когда персонаж не стоит на земле.
@@ -104,7 +46,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
-	if connected:
+	if Net.is_online():
 		var data = {
 			"type": "position_update",
 			"x": global_position.x,
@@ -112,4 +54,4 @@ func _physics_process(delta: float) -> void:
 			"z": global_position.z,
 			"is_on_floor": is_on_floor()
 		}
-		websocket.send_text(JSON.stringify(data))
+		Net.send(data)

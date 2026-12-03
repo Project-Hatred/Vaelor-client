@@ -3,8 +3,8 @@
 [sub_resource type="BoxMesh" id="BoxMesh_crate"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_crate"]
-albedo_color = Color(0.580392, 0.4, 0.239216, 1)
-roughness = 0.8
+albedo_color = Color(0.42032248, 0.267767, 0.12789217, 1)
+roughness = 0.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_crate"]
 

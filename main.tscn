@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cajs5l00s3drd"]
 
-[ext_resource type="PackedScene" uid="uid://bfw3itu65dqls" path="res://crate.tscn" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bfw3itu65dqls" path="res://assets/crate.tscn" id="1_h2yge"]
 [ext_resource type="Script" uid="uid://cqcxbj8god4xn" path="res://main.gd" id="1_lquwl"]
 [ext_resource type="Script" uid="uid://dwyr2ip7q4jqb" path="res://player.gd" id="1_player"]
 [ext_resource type="Script" uid="uid://dnuqwj5iqjyfe" path="res://camera_rig.gd" id="2_camera"]
-[ext_resource type="PackedScene" uid="uid://ryxy41vyx2e0" path="res://Hud/hud.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://ryxy41vyx2e0" path="res://hud/hud.tscn" id="4_1bvp3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.219608, 0.388235, 0.690196, 1)
@@ -52,13 +52,14 @@ script = ExtResource("1_lquwl")
 environment = SubResource("Environment_main")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1972307735]
-transform = Transform3D(0.766044, 0, 0.642788, 0.492404, 0.642788, -0.586824, -0.413176, 0.766044, 0.492404, 0, 8, 0)
+transform = Transform3D(-0.8703071, 0.3557294, -0.3406204, -0.11044401, 0.533025, 0.8388602, 0.4799664, 0.7676855, -0.42460728, -2.2063923, 6.958169, -0.95169544)
 light_energy = 1.2
 shadow_enabled = true
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=138833382]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=252961718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9073486e-06, 0)
 mesh = SubResource("BoxMesh_ground")
 surface_material_override/0 = SubResource("StandardMaterial3D_ground")
 
@@ -68,16 +69,13 @@ shape = SubResource("BoxShape3D_ground")
 [node name="Props" type="Node3D" parent="." unique_id=373946755]
 
 [node name="Crate3" parent="Props" unique_id=847239631 instance=ExtResource("1_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.772182, 1.7587194, -2.6854746)
-
-[node name="Crate2" parent="Props" unique_id=1073768572 instance=ExtResource("1_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15683174, 0.81054413, -3.9208846)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5596778, 0.67160225, 2.630315)
 
 [node name="Crate" parent="Props" unique_id=518349103 instance=ExtResource("1_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6145954, 0.44511652, 0.415246)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6145954, 1.0452247, 0.415246)
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=1042399145]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 4.920862)
 script = ExtResource("1_player")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=2062219678]
