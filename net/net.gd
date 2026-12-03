@@ -2,7 +2,7 @@ extends Node
 
 # Сигналы ну так хочется мне
 signal assigned(id: String)
-signal data(data: Dictionary)
+signal player_update(payload: Dictionary)
 
 var self_id: String = ""
 
@@ -23,8 +23,11 @@ func _process(_delta: float) -> void:
 			print("Подключено к серверу")
 		
 		while _websocket.get_available_packet_count() > 0:
+			#TODO: Сделать реконект
 			var _packet = _websocket.get_packet()
 			var _data = JSON.parse_string(_packet.get_string_from_utf8())
+			if typeof(_data) != TYPE_DICTIONARY:
+				continue
 			
 			if _data.get("type") == "assign_id":
 				self_id = str(_data.player_id)
@@ -32,7 +35,7 @@ func _process(_delta: float) -> void:
 				continue
 				
 			if _data.get("player_id") != self_id:
-				data.emit(_data)
+				player_update.emit(_data)
 	
 	elif _state == WebSocketPeer.STATE_CLOSED:
 		if _connected:

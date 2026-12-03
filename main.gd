@@ -7,13 +7,16 @@ var remote_players = {}
 
 func _ready() -> void:
 	Net.assigned.connect(_is_assigned)
-	Net.data.connect(_handle_remote_player)
+	Net.player_update.connect(_handle_remote_player)
 
 #худ с id игрока на сервере
 func _is_assigned(id: String):
 	hud.show_text("Player: %s" % id)
 
 func _handle_remote_player(data: Dictionary):
+	if not data.has("player_id"):
+		return
+	
 	var pid = data.player_id
 	var msg_type = data.get("type")
 	

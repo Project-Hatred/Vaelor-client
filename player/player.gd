@@ -10,9 +10,6 @@ extends CharacterBody3D
 @onready var _pivot: Node3D = $CameraPivot
 @onready var _mesh: MeshInstance3D = $MeshInstance3D
 
-func _ready():
-	pass
-
 func _physics_process(delta: float) -> void:
 	# Гравитация — только когда персонаж не стоит на земле.
 	if not is_on_floor():
@@ -46,12 +43,12 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
-	if Net.is_online():
-		var data = {
-			"type": "position_update",
-			"x": global_position.x,
-			"y": global_position.y,
-			"z": global_position.z,
-			"is_on_floor": is_on_floor()
-		}
+	var data = {
+		"type": "position_update",
+		"x": global_position.x,
+		"y": global_position.y,
+		"z": global_position.z,
+		"is_on_floor": is_on_floor()
+	}
+	if Engine.get_physics_frames() % 3 == 0:
 		Net.send(data)

@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://bfw3itu65dqls" path="res://assets/crate.tscn" id="1_h2yge"]
 [ext_resource type="Script" uid="uid://cqcxbj8god4xn" path="res://main.gd" id="1_lquwl"]
-[ext_resource type="Script" uid="uid://dwyr2ip7q4jqb" path="res://player.gd" id="1_player"]
-[ext_resource type="Script" uid="uid://dnuqwj5iqjyfe" path="res://camera_rig.gd" id="2_camera"]
+[ext_resource type="Script" uid="uid://dwyr2ip7q4jqb" path="res://player/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://dnuqwj5iqjyfe" path="res://player/camera_rig.gd" id="2_camera"]
 [ext_resource type="PackedScene" uid="uid://ryxy41vyx2e0" path="res://hud/hud.tscn" id="4_1bvp3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
