@@ -7,24 +7,21 @@ extends CharacterBody3D
 @export var air_acceleration: float = 3.0
 @export var turn_speed: float = 12.0
 
+signal is_assigned(id: String)
+
 @onready var _pivot: Node3D = $CameraPivot
 @onready var _mesh: MeshInstance3D = $MeshInstance3D
 
 var websocket: WebSocketPeer
 var connected = false
 var my_player_id: String = ""
-const HudScene = preload("res://hud.tscn")
-var hud: CanvasLayer 
 var remote_players = {}
 
 func _ready():
 	websocket = WebSocketPeer.new()
 	websocket.connect_to_url("ws://localhost:8080/ws")
 	
-	hud = HudScene.instantiate()
-	add_child(hud)
-	
-func _process(delta):
+func _process(_delta):
 	websocket.poll()
 	
 	var state = websocket.get_ready_state()
@@ -39,7 +36,7 @@ func _process(delta):
 			
 			if data.get("type") == "assign_id":
 				my_player_id = data.player_id
-				hud.show_text("Player: " + str(data.player_id))
+				is_assigned.emit("Player: " + str(data.player_id))
 				continue
 			
 			if data.get("player_id") != my_player_id:
@@ -71,7 +68,7 @@ func _handle_remote_player(data: Dictionary):
 		
 		# Обновляем позицию
 		var target_pos = Vector3(data.x, data.y, data.z)
-		remote_players[pid].global_transform.origin = target_pos
+		remote_players[pid].global_position = target_pos
 
 
 func _physics_process(delta: float) -> void:
@@ -110,9 +107,9 @@ func _physics_process(delta: float) -> void:
 	if connected:
 		var data = {
 			"type": "position_update",
-			"x": global_transform.origin.x,
-			"y": global_transform.origin.y,
-			"z": global_transform.origin.z,
+			"x": global_position.x,
+			"y": global_position.y,
+			"z": global_position.z,
 			"is_on_floor": is_on_floor()
 		}
 		websocket.send_text(JSON.stringify(data))

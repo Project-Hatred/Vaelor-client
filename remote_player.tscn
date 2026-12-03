@@ -14,9 +14,11 @@ roughness = 0.4
 
 [node name="Node3D" type="Node3D" unique_id=163898164]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1493333823]
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=908131065]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1493333823]
 shape = SubResource("CapsuleShape3D_hg5er")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=836866723]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=836866723]
 mesh = SubResource("CapsuleMesh_my1ri")
 surface_material_override/0 = SubResource("StandardMaterial3D_vxd6c")
