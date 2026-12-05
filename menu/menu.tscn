@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b350wtxvbilqr"]
+
+[ext_resource type="Script" uid="uid://257jjh6xupk8" path="res://menu/menu.gd" id="1_j0t7f"]
+
+[node name="Control" type="Control" unique_id=1669159842]
+layout_mode = 3
+anchor_right = 0.46100003
+anchor_bottom = 0.349
+offset_right = -531.072
+offset_bottom = -226.15201
+script = ExtResource("1_j0t7f")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=756332175]
+layout_mode = 0
+offset_right = 519.0
+offset_bottom = 229.0
+
+[node name="Button" type="Button" parent="CenterContainer" unique_id=519899482]
+layout_mode = 2
+text = "Play"
+
+[connection signal="pressed" from="CenterContainer/Button" to="." method="_on_play_button_pressed"]

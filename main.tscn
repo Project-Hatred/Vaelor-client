@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dwyr2ip7q4jqb" path="res://player/player.gd" id="1_player"]
 [ext_resource type="Script" uid="uid://dnuqwj5iqjyfe" path="res://player/camera_rig.gd" id="2_camera"]
 [ext_resource type="PackedScene" uid="uid://ryxy41vyx2e0" path="res://hud/hud.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bfnv56eilo1he" path="res://assets/props/tree/tree_birch.tscn" id="4_7mycd"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.219608, 0.388235, 0.690196, 1)
@@ -76,6 +77,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6145954, 1.0452247, 0.41524
 collision_layer = 3
 collision_mask = 3
 metadata/object_id = "shrine_01"
+
+[node name="TreeBirch" parent="Props" unique_id=1091662436 instance=ExtResource("4_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9084616, 0.25109848, -3.7216148)
+
+[node name="TreeBirch2" parent="Props" unique_id=480886806 instance=ExtResource("4_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.024637, 0.25109848, -3.7216148)
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=1042399145]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 4.920862)

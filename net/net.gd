@@ -7,8 +7,12 @@ var self_id: String = ""
 var _websocket: WebSocketPeer
 var _connected: bool = false
 
+var _warned := {}
+
 func _ready() -> void:
 	_websocket = WebSocketPeer.new()
+
+func connect_to_server() -> void:
 	_websocket.connect_to_url(ws_url)
 
 func _process(_delta: float) -> void:
@@ -33,8 +37,13 @@ func _process(_delta: float) -> void:
 			if _msg_type == "assign_id":
 				self_id = str(_data.player_id)
 
-			if EventBus.has_signal(_msg_type):
-				EventBus.emit_signal(_msg_type, _data)
+			if not EventBus.has_signal(_msg_type):
+				if not _warned.has(_msg_type):
+					_warned[_msg_type] = true
+					push_warning("неизвестный тип сообщения: %s" % _msg_type)
+				continue
+
+			EventBus.emit_signal(_msg_type, _data)
 
 	elif _state == WebSocketPeer.STATE_CLOSED:
 		if _connected:

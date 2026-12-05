@@ -6,6 +6,8 @@ extends Node3D
 var remote_players = {}
 
 func _ready() -> void:
+	Net.connect_to_server()
+
 	EventBus.assign_id.connect(_is_assigned)
 
 	EventBus.player_joined.connect(_join_player)
@@ -22,6 +24,7 @@ func _exit_tree() -> void:
 	EventBus.player_joined.disconnect(_join_player)
 	EventBus.player_left.disconnect(_left_player)
 	EventBus.position_update.disconnect(_move_player)
+	EventBus.interact_success.disconnect(_interact_success)
 
 	EventBus.npc_spawn.disconnect(_npc_spawn)
 	EventBus.npc_move.disconnect(_npc_move)
