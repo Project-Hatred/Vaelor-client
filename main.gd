@@ -11,9 +11,23 @@ func _ready() -> void:
 	EventBus.player_joined.connect(_join_player)
 	EventBus.player_left.connect(_left_player)
 	EventBus.position_update.connect(_move_player)
+	EventBus.interact_success.connect(_interact_success)
 
 	EventBus.npc_spawn.connect(_npc_spawn)
 	EventBus.npc_move.connect(_npc_move)
+
+func _exit_tree() -> void:
+	EventBus.assign_id.disconnect(_is_assigned)
+
+	EventBus.player_joined.disconnect(_join_player)
+	EventBus.player_left.disconnect(_left_player)
+	EventBus.position_update.disconnect(_move_player)
+
+	EventBus.npc_spawn.disconnect(_npc_spawn)
+	EventBus.npc_move.disconnect(_npc_move)
+
+func _interact_success(payload: Dictionary):
+	print(payload.message)
 
 #худ с id игрока на сервере
 func _is_assigned(payload: Dictionary):
@@ -35,8 +49,7 @@ func _left_player(payload: Dictionary):
 func _move_player(payload: Dictionary):
 	if not remote_players.has(payload.player_id):
 		_join_player(payload)
-	var target_pos = Vector3(payload.x, payload.y, payload.z)
-	remote_players[payload.player_id].global_position = target_pos
+	remote_players[payload.player_id].set_target(Vector3(payload.x, payload.y, payload.z))
 
 func _npc_spawn(payload: Dictionary):
 	var npc = payload.get("npc")
@@ -45,13 +58,12 @@ func _npc_spawn(payload: Dictionary):
 	remote_instance.name = npc.npc_id
 	add_child(remote_instance)
 	remote_instance.global_position = Vector3(npc.x, npc.y, npc.z)
+
 	remote_players[npc.npc_id] = remote_instance
 
 func _npc_move(payload: Dictionary):
 	var npc = payload.get("npc")
 	if not remote_players.has(npc.npc_id):
 		_npc_spawn(payload)
-	remote_players[npc.npc_id].global_position = Vector3(npc.x, npc.y, npc.z)
 
-#func _process(delta: float) -> void:
-#	pass
+	remote_players[npc.npc_id].set_target(Vector3(npc.x, npc.y, npc.z))

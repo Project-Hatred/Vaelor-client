@@ -2,12 +2,14 @@ extends Node
 
 var self_id: String = ""
 
+@export var ws_url: String = "ws://localhost:8080/ws"
+
 var _websocket: WebSocketPeer
 var _connected: bool = false
 
 func _ready() -> void:
 	_websocket = WebSocketPeer.new()
-	_websocket.connect_to_url("ws://localhost:8080/ws")
+	_websocket.connect_to_url(ws_url)
 
 func _process(_delta: float) -> void:
 	if not _websocket: return

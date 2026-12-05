@@ -10,26 +10,28 @@ extends Node3D
 @onready var _spring_arm: SpringArm3D = $SpringArm3D
 
 var _pitch: float = 0.0
-
+var _save_mouse_pos := Vector2.ZERO
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-	# Чтобы "пружина" не цеплялась за собственного персонажа.
 	var body := get_parent() as CollisionObject3D
 	if body:
 		_spring_arm.add_excluded_object(body.get_rid())
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Esc — отпустить курсор, клик — снова захватить.
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		return
-	if event is InputEventMouseButton and event.pressed \
-			and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		return
+
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+		if event.pressed:
+			_save_mouse_pos = event.position
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			Input.warp_mouse(_save_mouse_pos)
 
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)

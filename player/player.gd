@@ -42,7 +42,7 @@ func _physics_process(delta: float) -> void:
 		_mesh.rotation.y = lerp_angle(_mesh.rotation.y, target_yaw, turn_speed * delta)
 
 	move_and_slide()
-	
+
 	var data = {
 		"type": "position_update",
 		"x": global_position.x,
@@ -52,3 +52,40 @@ func _physics_process(delta: float) -> void:
 	}
 	if Engine.get_physics_frames() % 3 == 0:
 		Net.send(data)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		var camera = get_viewport().get_camera_3d()
+		if not camera:
+			return
+
+		var mouse_pos = event.position
+		var ray_origin = camera.project_ray_origin(mouse_pos)
+		var ray_end = ray_origin + camera.project_ray_normal(mouse_pos) * 10.0
+
+		var space_state = get_world_3d().direct_space_state
+		var query = PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
+		query.collision_mask = 2
+
+		var result = space_state.intersect_ray(query)
+
+		if result:
+			var target = result.collider
+			var obj_id = ""
+			while target:
+				if target.has_meta("object_id"):
+					obj_id = target.get_meta("object_id")
+					break
+				target = target.get_parent()
+
+			if obj_id != "":
+				var obj_center = target.global_position
+				var dist_to_player = global_position.distance_to(obj_center)
+
+				if dist_to_player <= 5.0:
+					Net.send({
+						"type": "interact_request",
+						"object_id": obj_id
+					})
+				else:
+					print("Слишком далеко: ", dist_to_player)
