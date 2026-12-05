@@ -6,39 +6,52 @@ extends Node3D
 var remote_players = {}
 
 func _ready() -> void:
-	Net.assigned.connect(_is_assigned)
-	Net.player_update.connect(_handle_remote_player)
+	EventBus.assign_id.connect(_is_assigned)
+
+	EventBus.player_joined.connect(_join_player)
+	EventBus.player_left.connect(_left_player)
+	EventBus.position_update.connect(_move_player)
+
+	EventBus.npc_spawn.connect(_npc_spawn)
+	EventBus.npc_move.connect(_npc_move)
 
 #худ с id игрока на сервере
-func _is_assigned(id: String):
-	hud.show_text("Player: %s" % id)
+func _is_assigned(payload: Dictionary):
+	hud.show_text("Player: %s" % payload.player_id)
 
-func _handle_remote_player(data: Dictionary):
-	if not data.has("player_id"):
-		return
-	
-	var pid = data.player_id
-	var msg_type = data.get("type")
-	
-	if msg_type == "player_left":
-		if remote_players.has(pid):
-			remote_players[pid].queue_free()
-			remote_players.erase(pid)
-		return
-	
-	if msg_type == "position_update":
-		if not remote_players.has(pid):
-			# Спавним нового игрока, если его еще нет
-			var remote_scene = preload("res://assets/remote_player.tscn")
-			var remote_instance = remote_scene.instantiate()
-			remote_instance.name = pid
-			add_child(remote_instance)
-			remote_players[pid] = remote_instance
-		
-		# Обновляем позицию
-		var target_pos = Vector3(data.x, data.y, data.z)
-		remote_players[pid].global_position = target_pos
+func _join_player(payload: Dictionary):
+	var remote_scene = preload("res://assets/remote_player.tscn")
+	var remote_instance = remote_scene.instantiate()
+	remote_instance.name = payload.player_id
+	add_child(remote_instance)
+	remote_players[payload.player_id] = remote_instance
 
+func _left_player(payload: Dictionary):
+	if remote_players.has(payload.player_id):
+		remote_players[payload.player_id].queue_free()
+		remote_players.erase(payload.player_id)
+	return
+
+func _move_player(payload: Dictionary):
+	if not remote_players.has(payload.player_id):
+		_join_player(payload)
+	var target_pos = Vector3(payload.x, payload.y, payload.z)
+	remote_players[payload.player_id].global_position = target_pos
+
+func _npc_spawn(payload: Dictionary):
+	var npc = payload.get("npc")
+	var remote_scene = preload("res://assets/remote_player.tscn")
+	var remote_instance = remote_scene.instantiate()
+	remote_instance.name = npc.npc_id
+	add_child(remote_instance)
+	remote_instance.global_position = Vector3(npc.x, npc.y, npc.z)
+	remote_players[npc.npc_id] = remote_instance
+
+func _npc_move(payload: Dictionary):
+	var npc = payload.get("npc")
+	if not remote_players.has(npc.npc_id):
+		_npc_spawn(payload)
+	remote_players[npc.npc_id].global_position = Vector3(npc.x, npc.y, npc.z)
 
 #func _process(delta: float) -> void:
 #	pass

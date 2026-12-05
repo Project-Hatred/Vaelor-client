@@ -1,9 +1,5 @@
 extends Node
 
-# Сигналы ну так хочется мне
-signal assigned(id: String)
-signal player_update(payload: Dictionary)
-
 var self_id: String = ""
 
 var _websocket: WebSocketPeer
@@ -14,6 +10,7 @@ func _ready() -> void:
 	_websocket.connect_to_url("ws://localhost:8080/ws")
 
 func _process(_delta: float) -> void:
+	if not _websocket: return
 	_websocket.poll()
 
 	var _state = _websocket.get_ready_state()
@@ -24,28 +21,18 @@ func _process(_delta: float) -> void:
 
 		while _websocket.get_available_packet_count() > 0:
 			#TODO: Сделать реконект
-			var _packet = _websocket.get_packet()
-			var _data = JSON.parse_string(_packet.get_string_from_utf8())
-			if typeof(_data) != TYPE_DICTIONARY:
-				continue
+			var _data = JSON.parse_string(_websocket.get_packet().get_string_from_utf8())
+			if typeof(_data) != TYPE_DICTIONARY: continue
 
-			if _data.get("type") == "assign_id":
+			if _data.has("player_id") and _data.player_id == self_id: continue
+
+			var _msg_type = _data.get("type", "")
+
+			if _msg_type == "assign_id":
 				self_id = str(_data.player_id)
-				assigned.emit(self_id)
-				continue
 
-			if _data.get("type") == "npc_spawn":
-				var _npc_data = _data.get("npc")
-				var npc := {"type": "position_update", "x": _npc_data.x, "y": _npc_data.y, "z": _npc_data.z, "player_id": _npc_data.npc_id}
-				player_update.emit(npc)
-
-			if _data.get("type") == "npc_move":
-				var _npc_data = _data.get("npc")
-				var npc := {"type": "position_update", "x": _npc_data.x, "y": _npc_data.y, "z": _npc_data.z, "player_id": _npc_data.npc_id}
-				player_update.emit(npc)
-
-			if _data.get("player_id") != self_id:
-				player_update.emit(_data)
+			if EventBus.has_signal(_msg_type):
+				EventBus.emit_signal(_msg_type, _data)
 
 	elif _state == WebSocketPeer.STATE_CLOSED:
 		if _connected:
@@ -56,6 +43,5 @@ func is_online() -> bool:
 	return _connected
 
 func send(message: Dictionary) -> void:
-	if not _connected:
-		return
-	_websocket.send_text(JSON.stringify(message))
+	if _connected:
+		_websocket.send_text(JSON.stringify(message))
