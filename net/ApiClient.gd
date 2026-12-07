@@ -2,6 +2,8 @@ extends Node
 
 var _http_request: HTTPRequest
 
+var token: String
+
 func _ready() -> void:
 	_http_request = HTTPRequest.new()
 	add_child(_http_request)
@@ -18,7 +20,9 @@ func login(username: String, password: String) -> Dictionary:
 	var body_data = result[3].get_string_from_utf8()
 
 	if response_code == 200:
-		return JSON.parse_string(body_data)
+		var _data = JSON.parse_string(body_data)
+		token = _data.get("token")
+		return {"token": token}
 	else:
 		push_error("HTTP ошибка: ", response_code, " | ", body_data)
 		return {"error": "login_failed"}

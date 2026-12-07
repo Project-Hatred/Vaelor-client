@@ -1,7 +1,5 @@
 extends Node
 
-var self_id: String = ""
-
 @export var ws_url: String = "ws://localhost:8080/ws"
 
 var _websocket: WebSocketPeer
@@ -13,7 +11,7 @@ func _ready() -> void:
 	_websocket = WebSocketPeer.new()
 
 func connect_to_server() -> void:
-	_websocket.connect_to_url(ws_url)
+	_websocket.connect_to_url(ws_url + "?token=" + ApiClient.token)
 
 func _process(_delta: float) -> void:
 	if not _websocket: return
@@ -30,12 +28,7 @@ func _process(_delta: float) -> void:
 			var _data = JSON.parse_string(_websocket.get_packet().get_string_from_utf8())
 			if typeof(_data) != TYPE_DICTIONARY: continue
 
-			if _data.has("player_id") and _data.player_id == self_id: continue
-
 			var _msg_type = _data.get("type", "")
-
-			if _msg_type == "assign_id":
-				self_id = str(_data.player_id)
 
 			if not EventBus.has_signal(_msg_type):
 				if not _warned.has(_msg_type):

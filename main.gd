@@ -8,7 +8,7 @@ var remote_players = {}
 func _ready() -> void:
 	Network.connect_to_server()
 
-	EventBus.assign_id.connect(_is_assigned)
+	hud.show_text("Player: %s" % ApiClient.token)
 
 	EventBus.player_joined.connect(_join_player)
 	EventBus.player_left.connect(_left_player)
@@ -19,8 +19,6 @@ func _ready() -> void:
 	EventBus.npc_move.connect(_npc_move)
 
 func _exit_tree() -> void:
-	EventBus.assign_id.disconnect(_is_assigned)
-
 	EventBus.player_joined.disconnect(_join_player)
 	EventBus.player_left.disconnect(_left_player)
 	EventBus.position_update.disconnect(_move_player)
@@ -31,10 +29,6 @@ func _exit_tree() -> void:
 
 func _interact_success(payload: Dictionary):
 	print(payload.message)
-
-#худ с id игрока на сервере
-func _is_assigned(payload: Dictionary):
-	hud.show_text("Player: %s" % payload.player_id)
 
 func _join_player(payload: Dictionary):
 	var remote_scene = preload("res://assets/remote_player.tscn")
