@@ -10,13 +10,20 @@ offset_right = -531.072
 offset_bottom = -226.15201
 script = ExtResource("1_j0t7f")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=756332175]
+[node name="Button" type="Button" parent="." unique_id=519899482]
 layout_mode = 0
-offset_right = 519.0
-offset_bottom = 229.0
-
-[node name="Button" type="Button" parent="CenterContainer" unique_id=519899482]
-layout_mode = 2
+offset_left = 84.0
+offset_top = 110.0
+offset_right = 125.0
+offset_bottom = 141.0
 text = "Play"
 
-[connection signal="pressed" from="CenterContainer/Button" to="." method="_on_play_button_pressed"]
+[node name="LineEdit" type="LineEdit" parent="." unique_id=78011699]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 59.0
+offset_right = 208.0
+offset_bottom = 90.0
+placeholder_text = "nickname"
+
+[connection signal="pressed" from="Button" to="." method="_on_play_button_pressed"]

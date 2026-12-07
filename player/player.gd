@@ -51,7 +51,7 @@ func _physics_process(delta: float) -> void:
 		"is_on_floor": is_on_floor()
 	}
 	if Engine.get_physics_frames() % 3 == 0:
-		Net.send(data)
+		Network.send(data)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
@@ -83,7 +83,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				var dist_to_player = global_position.distance_to(obj_center)
 
 				if dist_to_player <= 5.0:
-					Net.send({
+					Network.send({
 						"type": "interact_request",
 						"object_id": obj_id
 					})

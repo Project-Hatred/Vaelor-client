@@ -6,7 +6,7 @@ extends Node3D
 var remote_players = {}
 
 func _ready() -> void:
-	Net.connect_to_server()
+	Network.connect_to_server()
 
 	EventBus.assign_id.connect(_is_assigned)
 

@@ -17,8 +17,9 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Net="*uid://7a7gfvpbafap"
+Network="*uid://7a7gfvpbafap"
 EventBus="*uid://bgrhqwcjh1ry5"
+ApiClient="*uid://bgkyeif6qm04m"
 
 [display]
 
