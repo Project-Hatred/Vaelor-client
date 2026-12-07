@@ -12,6 +12,8 @@ config_version=5
 
 config/name="game"
 run/main_scene="uid://b350wtxvbilqr"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="game_tip"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -20,6 +22,7 @@ config/icon="res://icon.svg"
 Network="*uid://7a7gfvpbafap"
 EventBus="*uid://bgrhqwcjh1ry5"
 ApiClient="*uid://bgkyeif6qm04m"
+Settings="*uid://c2jqopdm0y06a"
 
 [display]
 

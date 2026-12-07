@@ -9,7 +9,7 @@ func _ready() -> void:
 	add_child(_http_request)
 
 func login(username: String, password: String) -> Dictionary:
-	var url = "http://localhost:8080/api/login"
+	var url = "http://" + Settings.server_url +"/api/login"
 	var headers = ["Content-Type: application/json"]
 	var body = JSON.stringify({"username": username, "password": password})
 

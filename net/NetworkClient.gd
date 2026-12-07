@@ -1,7 +1,5 @@
 extends Node
 
-@export var ws_url: String = "ws://localhost:8080/ws"
-
 var _websocket: WebSocketPeer
 var _connected: bool = false
 
@@ -11,7 +9,7 @@ func _ready() -> void:
 	_websocket = WebSocketPeer.new()
 
 func connect_to_server() -> void:
-	_websocket.connect_to_url(ws_url + "?token=" + ApiClient.token)
+	_websocket.connect_to_url("ws://" + Settings.server_url + "/ws?token=" + ApiClient.token)
 
 func _process(_delta: float) -> void:
 	if not _websocket: return
