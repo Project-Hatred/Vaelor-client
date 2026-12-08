@@ -10,23 +10,31 @@ extends CharacterBody3D
 @onready var _pivot: Node3D = $CameraPivot
 @onready var _mesh: MeshInstance3D = $MeshInstance3D
 
+@onready var input = Vector2.ZERO
+@onready var wants_jump = false
+
+func _is_text_input_focused() -> bool:
+	var focus_owner := get_viewport().gui_get_focus_owner()
+	return focus_owner is LineEdit or focus_owner is TextEdit
+
+
 func _physics_process(delta: float) -> void:
 	# Гравитация — только когда персонаж не стоит на земле.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Прыжок.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = jump_velocity
+	if not _is_text_input_focused():
+		wants_jump = Input.is_action_just_pressed("jump")
+		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 
-	# Ввод: x = влево/вправо, y = вперёд(-1)/назад(+1).
-	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	if wants_jump and is_on_floor():
+		velocity.y = jump_velocity
 
 	# Считаем направление движения относительно камеры, но только по горизонтали.
 	var cam_basis := _pivot.global_basis
 	var forward := Vector3(-cam_basis.z.x, 0.0, -cam_basis.z.z).normalized()
 	var right := Vector3(cam_basis.x.x, 0.0, cam_basis.x.z).normalized()
-	var direction := right * input.x + forward * -input.y
+	var direction: Vector3 = right * input.x + forward * -input.y
 	if direction.length() > 1.0:
 		direction = direction.normalized()
 

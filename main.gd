@@ -28,7 +28,7 @@ func _exit_tree() -> void:
 	EventBus.npc_move.disconnect(_npc_move)
 
 func _interact_success(payload: Dictionary):
-	print(payload.message)
+	hud.chatlog.append_text("Сервер: %s" % payload.message)
 
 func _join_player(payload: Dictionary):
 	var remote_scene = preload("res://assets/remote_player.tscn")

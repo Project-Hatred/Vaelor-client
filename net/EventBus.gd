@@ -8,6 +8,8 @@ signal player_left(payload: Dictionary)
 signal position_update(payload: Dictionary)
 signal interact_success(payload: Dictionary)
 
+signal chat_message(payload: Dictionary)
+
 # Сигналы для нпс
 signal npc_spawn(payload: Dictionary)
 signal npc_move(payload: Dictionary)
