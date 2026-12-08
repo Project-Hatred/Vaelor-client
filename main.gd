@@ -1,6 +1,5 @@
 extends Node3D
 
-@onready var player: CharacterBody3D = $Player
 @onready var hud: CanvasLayer = $CanvasLayer
 
 var remote_players = {}
@@ -54,8 +53,7 @@ func _npc_spawn(payload: Dictionary):
 	var remote_instance = remote_scene.instantiate()
 	remote_instance.name = npc.npc_id
 	add_child(remote_instance)
-	remote_instance.global_position = Vector3(npc.x, npc.y, npc.z)
-
+	remote_instance.teleport_to(Vector3(npc.x, npc.y, npc.z))
 	remote_players[npc.npc_id] = remote_instance
 
 func _npc_move(payload: Dictionary):

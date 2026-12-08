@@ -22,7 +22,7 @@ func login(username: String, password: String) -> Dictionary:
 	if response_code == 200:
 		var _data = JSON.parse_string(body_data)
 		token = _data.get("token")
-		return {"token": token}
+		return {"status": "success", "message": "login_successful"}
 	else:
 		push_error("HTTP ошибка: ", response_code, " | ", body_data)
-		return {"error": "login_failed"}
+		return {"status": "error", "message": "login_failed"}
