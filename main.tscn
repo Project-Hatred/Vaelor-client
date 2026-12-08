@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://dnuqwj5iqjyfe" path="res://player/camera_rig.gd" id="2_camera"]
 [ext_resource type="PackedScene" uid="uid://ryxy41vyx2e0" path="res://hud/hud.tscn" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://bfnv56eilo1he" path="res://assets/props/tree/tree_birch.tscn" id="4_7mycd"]
+[ext_resource type="PackedScene" uid="uid://dgwuf2a3800bu" path="res://assets/props/campfire/Без имени (2).glb" id="5_5vw27"]
+[ext_resource type="Script" uid="uid://dssetsp3nvhw8" path="res://assets/props/campfire/campfire.gd" id="6_kek77"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.219608, 0.388235, 0.690196, 1)
@@ -54,7 +56,7 @@ environment = SubResource("Environment_main")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1972307735]
 transform = Transform3D(-0.8703071, 0.3557294, -0.3406204, -0.11044401, 0.533025, 0.8388602, 0.4799664, 0.7676855, -0.42460728, -2.2063923, 6.958169, -0.95169544)
-light_energy = 1.2
+light_energy = 0.25
 shadow_enabled = true
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=138833382]
@@ -83,6 +85,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9084616, 0.25109848, -3.72
 
 [node name="TreeBirch2" parent="Props" unique_id=480886806 instance=ExtResource("4_7mycd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.024637, 0.25109848, -3.7216148)
+
+[node name="campfire" parent="Props" unique_id=1844776525 instance=ExtResource("5_5vw27")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3754386, 0.26948664, -7.569821)
+script = ExtResource("6_kek77")
+
+[node name="FireParticles" type="GPUParticles3D" parent="Props/campfire" unique_id=2142088772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+amount = 28
+randomness = 0.35
+visibility_aabb = AABB(-1.5, -0.5, -1.5, 3, 4, 3)
+
+[node name="FireLight" type="OmniLight3D" parent="Props/campfire" unique_id=2142088773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+light_color = Color(1, 0.63, 0.28, 1)
+light_energy = 2.2
+omni_range = 6.5
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=1042399145]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 4.920862)
