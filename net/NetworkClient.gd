@@ -10,7 +10,7 @@ func _ready() -> void:
 
 func connect_to_server() -> void:
 	_websocket.handshake_headers = PackedStringArray(
-		["Authorization: Bearer " + ApiClient.token]
+		["Authorization: " + ApiClient.token]
 	)
 	_websocket.connect_to_url("ws://" + Settings.server_url + "/ws")
 
