@@ -9,7 +9,10 @@ func _ready() -> void:
 	_websocket = WebSocketPeer.new()
 
 func connect_to_server() -> void:
-	_websocket.connect_to_url("ws://" + Settings.server_url + "/ws?token=" + ApiClient.token)
+	_websocket.handshake_headers = PackedStringArray(
+		["Authorization: Bearer " + ApiClient.token]
+	)
+	_websocket.connect_to_url("ws://" + Settings.server_url + "/ws")
 
 func _process(_delta: float) -> void:
 	if not _websocket: return
